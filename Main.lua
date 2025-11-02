@@ -4366,8 +4366,18 @@ do
 		log.Parent = nil
 
 		local function normalize(str)
-			return str:gsub("\n", "\\n"):gsub("\t", "\\t"):gsub("\r", "\\r"):gsub("\"", "\\\"")..""
-		end
+			local str = tostring(str):gsub('"','\\"'):gsub('\\','\\\\'):gsub('\n','\\n'):gsub('\t','\\t')..""
+			local s = ""
+			for sym in str:gmatch('.') do 
+				local b = sym:byte() 
+				if b < 32 or b > 126 then 
+					s = s .. '\\'..tostring(b)
+				else 
+					s = s .. sym 
+				end 
+			end 
+			return s 
+		end 
 
 		local childrenExist = {false, "a"}
 		local function getPath(obj)
