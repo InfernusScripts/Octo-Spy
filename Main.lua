@@ -4366,7 +4366,7 @@ do
 		log.Parent = nil
 
 		local function normalize(str)
-			local str = tostring(str):gsub('"','\\"'):gsub('\\','\\\\'):gsub('\n','\\n'):gsub('\t','\\t')..""
+			local str = tostring(str):gsub('"','\\"'):gsub('\\','\\\\'):gsub('\n','\\n'):gsub('\t','\\t'):gsub('\r','\\r')..""
 			local s = ""
 			for sym in str:gmatch('.') do 
 				local b = sym:byte() 
