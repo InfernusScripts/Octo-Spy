@@ -181,7 +181,7 @@ do -- Set properties
 	objects["Instance4"]["BackgroundColor3"] = Color3.new(1, 1, 1);
 	objects["Instance4"]["TextColor3"] = Color3.new(1, 0.333333, 0.498039);
 	objects["Instance4"]["BorderColor3"] = Color3.new(0, 0, 0);
-	objects["Instance4"]["Text"] = "Octo~Spy | v1.0.5";
+	objects["Instance4"]["Text"] = "Octo~Spy | v1.0.6";
 	objects["Instance4"]["LayoutOrder"] = 0;
 	objects["Instance4"]["TextWrapped"] = true;
 	objects["Instance4"]["Rotation"] = 0;
@@ -4445,7 +4445,7 @@ do
 				return "BrickColor.new(\""..arg.Name.."\")"
 			elseif type == "Font" then
 				return "Font.new(\""..arg.Family.."\", "..tostring(arg.Weight)..", "..tostring(arg.Style)..")"
-			elseif type == "ColorSequence" or type == "NumberSequence" then
+			elseif type == "ColorSequence" or type == "NumberSequencelsehen
 				return type..".new("..tostr(arg.Keypoints)..")"
 			elseif type == "ColorSequenceKeypoint" or type == "NumberSequenceKeypoint" then
 				return type..".new("..arg.Time..", "..ArgToString(arg.Value)..(type == "NumberSequenceKeypoint" and ", "..arg.Envelope or "")..")"
@@ -4455,7 +4455,14 @@ do
 				return "Enum."..tostring(arg)
 			elseif type == "Enums" then
 				return "Enum"
-			else
+			elseif type == "buffer" then 
+				return "buffer.fromstring(\""..normalize(buffer.tostring(arg)).."\")"
+			elseif type == "Region3" then 
+				local cf,sz = arg.CFrame, arg.Size 
+				local min = cf:PointToWorldSpace(-sz / 2)
+				local max = cf:PointToWorldSpace(sz / 2)
+				return "Region3.new(Vector3.new("..tostring(min).."), Vector3.new("..tostring(max).."))"
+			else 
 				return "--[[ Unknown type for ArgToString: \""..type.."\" ; Trying the awful method: type.new(tostring(arg)) ]] "..type..".new("..tostring(arg)..")"
 			end
 		end
