@@ -4445,7 +4445,7 @@ do
 				return "BrickColor.new(\""..arg.Name.."\")"
 			elseif type == "Font" then
 				return "Font.new(\""..arg.Family.."\", "..tostring(arg.Weight)..", "..tostring(arg.Style)..")"
-			elseif type == "ColorSequence" or type == "NumberSequencelsehen
+			elseif type == "ColorSequence" or type == "NumberSequence" then 
 				return type..".new("..tostr(arg.Keypoints)..")"
 			elseif type == "ColorSequenceKeypoint" or type == "NumberSequenceKeypoint" then
 				return type..".new("..arg.Time..", "..ArgToString(arg.Value)..(type == "NumberSequenceKeypoint" and ", "..arg.Envelope or "")..")"
