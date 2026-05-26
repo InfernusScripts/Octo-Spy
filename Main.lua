@@ -2317,12 +2317,6 @@ do -- Set properties
 	objects["Instance81"]["TextTransparency"] = 0;
 end;
 
--- Set up GetDebugId
-local GBI = Instance.new("BindableFunction",nil)
-function GBI.OnInvoke(x)
-	return x:GetDebugId()
-end
-
 -- Set modules
 local o_require = require; local require;
 local modules do
@@ -5010,9 +5004,9 @@ do
 			log.Display.RName.TextColor3 = not block[v.Name] and not block[v] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 			local msg
 			if v.ClassName == "RemoteFunction" then
-				msg = "local args = "..args.."\n\ngetcallbackvalue("..tostr(v)..", \"OnClientInvoke\")(unpack(args)) -- OnClientInvoke -- "..v:GetDebugId()
+				msg = "local args = "..args.."\n\ngetcallbackvalue("..tostr(v)..", \"OnClientInvoke\")(unpack(args)) -- OnClientInvoke"
 			else
-				msg = "local args = "..args.."\n\n"..tostr(v)..":Invoke(unpack(args)) -- OnInvoke -- "..v:GetDebugId()
+				msg = "local args = "..args.."\n\n"..tostr(v)..":Invoke(unpack(args)) -- OnInvoke"
 			end
 
 			local t = {log, "From", msg, nil, v, args, "Invoke"}
@@ -5045,9 +5039,9 @@ do
 
 				local txt = "local args = "..args.."\n\n"
 				if fs ~= 0 then
-					txt = txt.."firesignal("..tostr(v) .. (fs == 1 and ", \"OnClientEvent\"" or ".OnClientEvent") .. ", unpack(args)) -- "..v:GetDebugId()
+					txt = txt.."firesignal("..tostr(v) .. (fs == 1 and ", \"OnClientEvent\"" or ".OnClientEvent") .. ", unpack(args))"
 				else
-					txt = txt.."-- "..tostr(v).." -- "..v:GetDebugId()
+					txt = txt.."-- "..tostr(v)
 				end
 				table.insert(insertionQueue, {log, "From", txt.." -- OnClientEvent", nil, v, args, "Run"})
 			end
@@ -5070,7 +5064,7 @@ do
 				log.Display.FromServer.Visible = true
 				log.Display.RName.TextColor3 = not block[v.Name] and not block[v] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				table.insert(insertionQueue, {log, "From", "local args = "..args.."\n\n"..tostr(v)..":Fire(unpack(args)) -- Event -- "..v:GetDebugId(), nil, v, args, "Fire"})
+				table.insert(insertionQueue, {log, "From", "local args = "..args.."\n\n"..tostr(v)..":Fire(unpack(args))", nil, v, args, "Fire"})
 			end
 		end
 
@@ -5187,7 +5181,7 @@ do
 				log.Display.RName.Text = n
 				log.Display.RName.TextColor3 = not block[self.Name] and not block[self] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args)) -- "..GBI:Invoke(self), nil, self, args, "FireServer"})
+				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args))", nil, self, args, "FireServer"})
 			end
 
 			if block[self.Name] or block[self] then return end
@@ -5217,7 +5211,7 @@ do
 				log.Display.RName.Text = n
 				log.Display.RName.TextColor3 = not block[self.Name] and not block[self] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args)) -- "..GBI:Invoke(self).." -- Unreliable FireServer", nil, self, args, "FireServer"})
+				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args)) -- Unreliable FireServer", nil, self, args, "FireServer"})
 			end
 
 			if block[self.Name] or block[self] then return end
@@ -5247,7 +5241,7 @@ do
 				log.Display.RName.Text = n
 				log.Display.RName.TextColor3 = not block[self.Name] and not block[self] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				local t = {log, "To", "local args = "..args.."\n\n"..tostr(self)..":InvokeServer(unpack(args)) -- "..GBI:Invoke(self), nil, self, args, "InvokeServer"}
+				local t = {log, "To", "local args = "..args.."\n\n"..tostr(self)..":InvokeServer(unpack(args))", nil, self, args, "InvokeServer"}
 				table.insert(insertionQueue, t)
 
 				if block[self.Name] or block[self] then return end
