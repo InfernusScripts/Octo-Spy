@@ -191,7 +191,7 @@ do -- Set properties
 	objects["Instance4"]["ClipsDescendants"] = false;
 	objects["Instance4"]["MaxVisibleGraphemes"] = -1;
 	objects["Instance4"]["TextStrokeColor3"] = Color3.new(0.215686, 0.215686, 0.254902);
-	objects["Instance4"]["Selectable"] = false;
+	objects["Instance26"]["Selectable"] = false;
 
 	objects["Instance5"]["Visible"] = true;
 	objects["Instance5"]["FontSize"] = Enum.FontSize.Size14;
@@ -5181,7 +5181,7 @@ do
 				log.Display.RName.Text = n
 				log.Display.RName.TextColor3 = not block[self.Name] and not block[self] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args))", nil, self, args, "FireServer"})
+				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args)) -- "..self:GetDebugId(), nil, self, args, "FireServer"})
 			end
 
 			if block[self.Name] or block[self] then return end
@@ -5211,7 +5211,7 @@ do
 				log.Display.RName.Text = n
 				log.Display.RName.TextColor3 = not block[self.Name] and not block[self] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args)) -- Unreliable FireServer", nil, self, args, "FireServer"})
+				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args)) -- "..self:GetDebugId().." -- Unreliable FireServer", nil, self, args, "FireServer"})
 			end
 
 			if block[self.Name] or block[self] then return end
@@ -5241,7 +5241,7 @@ do
 				log.Display.RName.Text = n
 				log.Display.RName.TextColor3 = not block[self.Name] and not block[self] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				local t = {log, "To", "local args = "..args.."\n\n"..tostr(self)..":InvokeServer(unpack(args))", nil, self, args, "InvokeServer"}
+				local t = {log, "To", "local args = "..args.."\n\n"..tostr(self)..":InvokeServer(unpack(args)) -- "..self:GetDebugId(), nil, self, args, "InvokeServer"}
 				table.insert(insertionQueue, t)
 
 				if block[self.Name] or block[self] then return end
