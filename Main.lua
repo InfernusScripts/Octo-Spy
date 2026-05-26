@@ -5004,9 +5004,9 @@ do
 			log.Display.RName.TextColor3 = not block[v.Name] and not block[v] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 			local msg
 			if v.ClassName == "RemoteFunction" then
-				msg = "local args = "..args.."\n\ngetcallbackvalue("..tostr(v)..", \"OnClientInvoke\")(unpack(args)) -- OnClientInvoke"
+				msg = "local args = "..args.."\n\ngetcallbackvalue("..tostr(v)..", \"OnClientInvoke\")(unpack(args)) -- OnClientInvoke -- "..v:GetDebugId()
 			else
-				msg = "local args = "..args.."\n\n"..tostr(v)..":Invoke(unpack(args)) -- OnInvoke"
+				msg = "local args = "..args.."\n\n"..tostr(v)..":Invoke(unpack(args)) -- OnInvoke -- "..v:GetDebugId()
 			end
 
 			local t = {log, "From", msg, nil, v, args, "Invoke"}
@@ -5039,9 +5039,9 @@ do
 
 				local txt = "local args = "..args.."\n\n"
 				if fs ~= 0 then
-					txt = txt.."firesignal("..tostr(v) .. (fs == 1 and ", \"OnClientEvent\"" or ".OnClientEvent") .. ", unpack(args))"
+					txt = txt.."firesignal("..tostr(v) .. (fs == 1 and ", \"OnClientEvent\"" or ".OnClientEvent") .. ", unpack(args)) -- "..v:GetDebugId()
 				else
-					txt = txt.."-- "..tostr(v)
+					txt = txt.."-- "..tostr(v).." -- "..v:GetDebugId()
 				end
 				table.insert(insertionQueue, {log, "From", txt.." -- OnClientEvent", nil, v, args, "Run"})
 			end
@@ -5064,7 +5064,7 @@ do
 				log.Display.FromServer.Visible = true
 				log.Display.RName.TextColor3 = not block[v.Name] and not block[v] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				table.insert(insertionQueue, {log, "From", "local args = "..args.."\n\n"..tostr(v)..":Fire(unpack(args)) -- Event", nil, v, args, "Fire"})
+				table.insert(insertionQueue, {log, "From", "local args = "..args.."\n\n"..tostr(v)..":Fire(unpack(args)) -- Event -- "..v:GetDebugId(), nil, v, args, "Fire"})
 			end
 		end
 
