@@ -2317,6 +2317,12 @@ do -- Set properties
 	objects["Instance81"]["TextTransparency"] = 0;
 end;
 
+-- Set up GetDebugId
+local GBI = Instance.new("BindableFunction",nil)
+function GBI.OnInvoke(x)
+	return x:GetDebugId()
+end
+
 -- Set modules
 local o_require = require; local require;
 local modules do
@@ -5101,7 +5107,7 @@ do
 						cons[#cons+1] = v.Event:Connect(function(...)
 							bindableEvent(v, ...)
 						end)
-					elseif getfenv().getcallbackvalue and hf and v.ClassName == "BindableFunction" and not soft then
+					elseif getfenv().getcallbackvalue and hf and v.ClassName == "BindableFunction" and v ~= GBI and not soft then
 						local s,e = pcall(rf, v)
 						if not s then
 							--warn(e)
@@ -5181,7 +5187,7 @@ do
 				log.Display.RName.Text = n
 				log.Display.RName.TextColor3 = not block[self.Name] and not block[self] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args)) -- "..self:GetDebugId(), nil, self, args, "FireServer"})
+				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args)) -- "..GBI:Invoke(self), nil, self, args, "FireServer"})
 			end
 
 			if block[self.Name] or block[self] then return end
@@ -5211,7 +5217,7 @@ do
 				log.Display.RName.Text = n
 				log.Display.RName.TextColor3 = not block[self.Name] and not block[self] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args)) -- "..self:GetDebugId().." -- Unreliable FireServer", nil, self, args, "FireServer"})
+				table.insert(insertionQueue, {log, "To", "local args = "..args.."\n\n"..tostr(self)..":FireServer(unpack(args)) -- "..GBI:Invoke(self).." -- Unreliable FireServer", nil, self, args, "FireServer"})
 			end
 
 			if block[self.Name] or block[self] then return end
@@ -5241,7 +5247,7 @@ do
 				log.Display.RName.Text = n
 				log.Display.RName.TextColor3 = not block[self.Name] and not block[self] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				local t = {log, "To", "local args = "..args.."\n\n"..tostr(self)..":InvokeServer(unpack(args)) -- "..self:GetDebugId(), nil, self, args, "InvokeServer"}
+				local t = {log, "To", "local args = "..args.."\n\n"..tostr(self)..":InvokeServer(unpack(args)) -- "..GBI:Invoke(self), nil, self, args, "InvokeServer"}
 				table.insert(insertionQueue, t)
 
 				if block[self.Name] or block[self] then return end
