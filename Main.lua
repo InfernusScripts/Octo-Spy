@@ -181,7 +181,7 @@ do -- Set properties
 	objects["Instance4"]["BackgroundColor3"] = Color3.new(1, 1, 1);
 	objects["Instance4"]["TextColor3"] = Color3.new(1, 0.333333, 0.498039);
 	objects["Instance4"]["BorderColor3"] = Color3.new(0, 0, 0);
-	objects["Instance4"]["Text"] = "Octo~Spy | v1.0.5";
+	objects["Instance4"]["Text"] = "Octo~Spy | v1.0.6";
 	objects["Instance4"]["LayoutOrder"] = 0;
 	objects["Instance4"]["TextWrapped"] = true;
 	objects["Instance4"]["Rotation"] = 0;
@@ -191,7 +191,7 @@ do -- Set properties
 	objects["Instance4"]["ClipsDescendants"] = false;
 	objects["Instance4"]["MaxVisibleGraphemes"] = -1;
 	objects["Instance4"]["TextStrokeColor3"] = Color3.new(0.215686, 0.215686, 0.254902);
-	objects["Instance4"]["Selectable"] = false;
+	objects["Instance26"]["Selectable"] = false;
 
 	objects["Instance5"]["Visible"] = true;
 	objects["Instance5"]["FontSize"] = Enum.FontSize.Size14;
@@ -4366,8 +4366,18 @@ do
 		log.Parent = nil
 
 		local function normalize(str)
-			return str:gsub("\n", "\\n"):gsub("\t", "\\t"):gsub("\r", "\\r"):gsub("\"", "\\\"")..""
-		end
+			local str = tostring(str):gsub('"','\\"'):gsub('\\','\\\\'):gsub('\n','\\n'):gsub('\t','\\t'):gsub('\r','\\r')..""
+			local s = ""
+			for sym in str:gmatch('.') do 
+				local b = sym:byte() 
+				if b < 32 or b > 126 then 
+					s = s .. '\\'..tostring(b)
+				else 
+					s = s .. sym 
+				end 
+			end 
+			return s 
+		end 
 
 		local childrenExist = {false, "a"}
 		local function getPath(obj)
@@ -4445,7 +4455,7 @@ do
 				return "BrickColor.new(\""..arg.Name.."\")"
 			elseif type == "Font" then
 				return "Font.new(\""..arg.Family.."\", "..tostring(arg.Weight)..", "..tostring(arg.Style)..")"
-			elseif type == "ColorSequence" or type == "NumberSequence" then
+			elseif type == "ColorSequence" or type == "NumberSequence" then 
 				return type..".new("..tostr(arg.Keypoints)..")"
 			elseif type == "ColorSequenceKeypoint" or type == "NumberSequenceKeypoint" then
 				return type..".new("..arg.Time..", "..ArgToString(arg.Value)..(type == "NumberSequenceKeypoint" and ", "..arg.Envelope or "")..")"
@@ -4455,7 +4465,14 @@ do
 				return "Enum."..tostring(arg)
 			elseif type == "Enums" then
 				return "Enum"
-			else
+			elseif type == "buffer" then 
+				return "buffer.fromstring(\""..normalize(buffer.tostring(arg)).."\")"
+			elseif type == "Region3" then 
+				local cf,sz = arg.CFrame, arg.Size 
+				local min = cf:PointToWorldSpace(-sz / 2)
+				local max = cf:PointToWorldSpace(sz / 2)
+				return "Region3.new(Vector3.new("..tostring(min).."), Vector3.new("..tostring(max).."))"
+			else 
 				return "--[[ Unknown type for ArgToString: \""..type.."\" ; Trying the awful method: type.new(tostring(arg)) ]] "..type..".new("..tostring(arg)..")"
 			end
 		end
@@ -5047,7 +5064,7 @@ do
 				log.Display.FromServer.Visible = true
 				log.Display.RName.TextColor3 = not block[v.Name] and not block[v] and Color3.new(1,1,1) or Color3.new(1, 0.5, 0.5)
 
-				table.insert(insertionQueue, {log, "From", "local args = "..args.."\n\n"..tostr(v)..":Fire(unpack(args)) -- Event", nil, v, args, "Fire"})
+				table.insert(insertionQueue, {log, "From", "local args = "..args.."\n\n"..tostr(v)..":Fire(unpack(args))", nil, v, args, "Fire"})
 			end
 		end
 
@@ -5084,7 +5101,7 @@ do
 						cons[#cons+1] = v.Event:Connect(function(...)
 							bindableEvent(v, ...)
 						end)
-					elseif getfenv().getcallbackvalue and hf and v.ClassName == "BindableFunction" and not soft then
+					elseif getfenv().getcallbackvalue and hf and v.ClassName == "BindableFunction" and v ~= GBI and not soft then
 						local s,e = pcall(rf, v)
 						if not s then
 							--warn(e)
